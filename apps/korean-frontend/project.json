@@ -1,0 +1,89 @@
+{
+  "name": "korean-frontend",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "prefix": "app",
+  "sourceRoot": "apps/korean-frontend/src",
+  "tags": ["type:app", "scope:frontend"],
+  "targets": {
+    "build": {
+      "executor": "@angular/build:application",
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "outputPath": "dist/apps/korean-frontend",
+        "browser": "apps/korean-frontend/src/main.ts",
+        "polyfills": ["zone.js"],
+        "tsConfig": "apps/korean-frontend/tsconfig.app.json",
+        "assets": [
+          {
+            "glob": "**/*",
+            "input": "apps/korean-frontend/public"
+          },
+          {
+            "glob": "**/*",
+            "input": "apps/korean-frontend/src/assets",
+            "output": "assets"
+          }
+        ],
+        "styles": ["apps/korean-frontend/src/styles.css"]
+      },
+      "configurations": {
+        "production": {
+          "budgets": [
+            {
+              "type": "initial",
+              "maximumWarning": "500kB",
+              "maximumError": "1MB"
+            },
+            {
+              "type": "anyComponentStyle",
+              "maximumWarning": "4kB",
+              "maximumError": "8kB"
+            }
+          ],
+          "outputHashing": "all"
+        },
+        "development": {
+          "optimization": false,
+          "extractLicenses": false,
+          "sourceMap": true
+        }
+      },
+      "defaultConfiguration": "production"
+    },
+    "serve": {
+      "executor": "@angular/build:dev-server",
+      "configurations": {
+        "production": {
+          "buildTarget": "korean-frontend:build:production"
+        },
+        "development": {
+          "buildTarget": "korean-frontend:build:development"
+        }
+      },
+      "defaultConfiguration": "development"
+    },
+    "extract-i18n": {
+      "executor": "@angular/build:extract-i18n"
+    },
+    "test": {
+      "executor": "@angular/build:karma",
+      "options": {
+        "polyfills": ["zone.js", "zone.js/testing"],
+        "tsConfig": "apps/korean-frontend/tsconfig.spec.json",
+        "assets": [
+          {
+            "glob": "**/*",
+            "input": "apps/korean-frontend/public"
+          },
+          {
+            "glob": "**/*",
+            "input": "apps/korean-frontend/src/assets",
+            "output": "assets"
+          }
+        ],
+        "styles": ["apps/korean-frontend/src/styles.css"]
+      }
+    }
+  }
+}
