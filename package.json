@@ -3,12 +3,14 @@
   "version": "0.0.0",
   "private": true,
   "scripts": {
+    "start": "nx run-many --target=serve --projects=korean-frontend,korean-backend",
     "start:frontend": "nx serve korean-frontend",
     "start:backend": "nx serve korean-backend",
-    "build:frontend": "nx build korean-frontend",
+    "build": "nx build korean-frontend",
     "build:all": "nx run-many --target=build",
-    "test:frontend": "nx test korean-frontend",
-    "lint:frontend": "nx lint korean-frontend",
+    "test": "nx test korean-frontend",
+    "test:all": "nx run-many --target=test",
+    "lint": "nx lint korean-frontend",
     "graph": "nx graph"
   },
   "dependencies": {
